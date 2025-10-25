@@ -165,7 +165,6 @@ a {
     position: relative; 
 }
 
-/* [ORGANIZAÇÃO] Movido para junto do .hero */
 .hero::before {
     content: '';
     position: absolute;
@@ -183,8 +182,7 @@ a {
     justify-content: space-between;
     align-items: center;
     gap: 40px;
-    
-       position: relative;
+    position: relative;
     z-index: 2; /* Garante que o conteúdo fique NA FRENTE do overlay */
 }
 
@@ -387,9 +385,10 @@ a {
     background-color: var(--light-bg);
 }
 
+/* [CORRIGIDO] Alterado para 3 colunas para os 6 cards */
 .projetos-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 30px;
     margin-top: 40px;
 }
@@ -410,8 +409,16 @@ a {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
 }
 
+/* [ADICIONADO] Estilo para a imagem estática do card */
+.projeto-card img {
+    width: 100%;
+    height: 180px; /* [CORRIGIDO] Altura compacta */
+    object-fit: cover;
+    border-bottom: 3px solid var(--primary-color);
+}
+
 .projeto-content {
-    padding: 25px;
+    padding: 20px; /* [CORRIGIDO] Padding compacto */
     display: flex;
     flex-direction: column;
     flex-grow: 1; /* Faz o conteúdo crescer */
@@ -420,16 +427,17 @@ a {
 .projeto-content h4 {
     margin-bottom: 10px;
     color: var(--accent-color);
-    font-size: 1.3em;
+    font-size: 1.2em; /* [CORRIGIDO] Fonte compacta */
 }
 
 .projeto-content p {
-    font-size: 0.95em;
+    font-size: 0.9em; /* [CORRIGIDO] Fonte compacta */
     flex-grow: 1; /* Empurra os links para baixo */
+    margin-bottom: 15px; /* [CORRIGIDO] Garante espaço */
 }
 
 .projeto-links {
-    padding-top: 15px;
+    padding-top: 10px; /* [CORRIGIDO] Padding compacto */
     display: flex;
     justify-content: flex-start;
     gap: 10px;
@@ -553,8 +561,9 @@ a {
 
 /* --- Responsividade --- */
 @media (max-width: 900px) {
+    /* [CORRIGIDO] 2 colunas para tablets */
     .projetos-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
     .hero .container {
         flex-direction: column-reverse; /* Inverte a ordem no mobile */
@@ -579,7 +588,6 @@ a {
     }
 
     .hero-image-container {
-        /* [CORRIGIDO] Ajusta o tamanho da imagem de fundo no mobile */
         width: 300px;
         height: 300px;
         margin-bottom: 30px;
@@ -588,7 +596,6 @@ a {
     .hero-image {
         width: 280px; /* Um pouco menor que o container */
         height: 280px;
-        /* margin-bottom: 30px; [REMOVIDO] Movido para o container */
     }
 
     .diferencial-grid {
@@ -635,7 +642,6 @@ a {
     }
 
     .hero-image-container {
-        /* [CORRIGIDO] Ajusta o tamanho da imagem de fundo no mobile */
         width: 250px;
         height: 250px;
     }
@@ -649,76 +655,12 @@ a {
         font-size: 1.8em;
     }
 
+    /* [CORRIGIDO] 1 coluna para celulares */
     .projetos-grid {
         grid-template-columns: 1fr;
     }
 
-    /* [CORRIGIDO] Força 1 coluna em telas pequenas */
     .diferencial-grid {
         grid-template-columns: 1fr;
     }
-}
-/* --- Estilos do Slideshow (Caixa de Imagens) --- */
-
-.slideshow-container {
-    position: relative;
-    width: 100%;
-    height: 340px; 
-    overflow: hidden;
-    background-color: #333; /* Cor de fundo enquanto carrega */
-}
-
-.slide {
-    display: none; /* Escondido por padrão (JS vai mostrar) */
-    width: 100%;
-    height: 100%;
-}
-
-.slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-bottom: 3px solid var(--primary-color);
-}
-
-/* Botões de Próximo/Anterior */
-.prev, .next {
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    width: auto;
-    padding: 12px;
-    margin-top: -22px;
-    color: white;
-    font-weight: bold;
-    font-size: 18px;
-    transition: 0.3s ease;
-    border-radius: 0 3px 3px 0;
-    user-select: none;
-    background-color: rgba(0, 0, 0, 0.4);
-}
-
-.next {
-    right: 0;
-    border-radius: 3px 0 0 3px;
-}
-
-.prev {
-    left: 0;
-    border-radius: 0 3px 3px 0;
-}
-
-.prev:hover, .next:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-}
-
-/* Animação de Fade (Opcional, mas recomendado) */
-.fade {
-    animation-name: fade;
-    animation-duration: 0.8s;
-}
-
-@keyframes fade {
-    from {opacity: .4}
-    to {opacity: 1}
 }
